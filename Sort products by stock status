@@ -1,0 +1,10 @@
+
+// Sort products by stock status: in-stock first
+add_action( 'woocommerce_product_query', 'custom_sort_by_stock_status' );
+
+function custom_sort_by_stock_status( $query ) {
+    if ( ! is_admin() && $query->is_main_query() && ( is_shop() || is_product_category() || is_product_tag() ) ) {
+        $query->set( 'meta_key', '_stock_status' );
+        $query->set( 'orderby', array( 'meta_value' => 'ASC' ) );
+    }
+}
